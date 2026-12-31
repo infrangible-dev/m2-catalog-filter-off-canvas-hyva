@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Infrangible\CatalogFilterOffCanvas\Block\Product\ProductList\Toolbar\Filter;
+use Infrangible\HyvaIcons\ViewModel\OutlineIcons;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Filter $block */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var OutlineIcons $icons */
+$icons = $viewModels->require(OutlineIcons::class);
+$count = $block->getActiveFilterCount();
+?>
+<button type="button" id="filtersTriggerButton" aria-haspopup="dialog"
+        class="btn <?= $escaper->escapeHtmlAttr($block->getDataString('triggerFilterClass')) ?>">
+    <?= /* @noEscape */ $icons->adjustmentsHorizontalHtml('', 24, 24, ['aria-hidden' => 'true']) ?>
+    <span class="<?= $escaper->escapeHtmlAttr($block->getDataString('labelClass')) ?>">
+        <?= $escaper->escapeHtml(__('Filters')) ?>
+    </span>
+    <?php if ($count > 0): ?>
+        <span class="<?= $escaper->escapeHtmlAttr($block->getDataString('countClass')) ?>">
+            <?= /* @noEscape */ $count ?>
+        </span>
+    <?php endif; ?>
+</button>

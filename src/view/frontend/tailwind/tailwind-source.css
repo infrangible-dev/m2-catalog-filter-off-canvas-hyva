@@ -1,0 +1,124 @@
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+/* the script moves the sidebar into the panel; until then it is hidden, and the product list uses the whole width */
+.page-main .columns:has(.catalog-filter-off-canvas) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.page-main .columns:has(.catalog-filter-off-canvas) > .column.main {
+    grid-column: 1 / -1;
+    grid-row: auto;
+}
+
+.page-main .columns:has(.catalog-filter-off-canvas) > .sidebar-main {
+    display: none;
+}
+
+.toolbar-products .filters {
+    grid-column: 1 / -1;
+}
+
+.filter-trigger[hidden] {
+    display: none;
+}
+
+.filter-trigger-count {
+    border: 1px solid currentColor;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    min-width: 1.25rem;
+    text-align: center;
+}
+
+html:has(.catalog-filter-off-canvas[open]) {
+    overflow: hidden;
+}
+
+.catalog-filter-off-canvas {
+    background-color: #fff;
+    border: 0;
+    margin: 0;
+    max-height: none;
+    max-width: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0;
+    position: fixed;
+}
+
+.catalog-filter-off-canvas::backdrop {
+    background-color: rgb(0 0 0 / 50%);
+}
+
+.catalog-filter-off-canvas-left,
+.catalog-filter-off-canvas-right {
+    height: 100dvh;
+    width: min(100vw, 25rem);
+}
+
+.catalog-filter-off-canvas-left {
+    --catalog-filter-off-canvas-from: translateX(-100%);
+    inset: 0 auto 0 0;
+}
+
+.catalog-filter-off-canvas-right {
+    --catalog-filter-off-canvas-from: translateX(100%);
+    inset: 0 0 0 auto;
+}
+
+.catalog-filter-off-canvas-top,
+.catalog-filter-off-canvas-bottom {
+    height: auto;
+    max-height: 80dvh;
+    width: 100vw;
+}
+
+.catalog-filter-off-canvas-top {
+    --catalog-filter-off-canvas-from: translateY(-100%);
+    inset: 0 0 auto;
+}
+
+.catalog-filter-off-canvas-bottom {
+    --catalog-filter-off-canvas-from: translateY(100%);
+    inset: auto 0 0;
+}
+
+.catalog-filter-off-canvas-close {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem 1rem 0;
+}
+
+.catalog-filter-off-canvas .sidebar-main {
+    padding: 0 1rem 1rem;
+}
+
+/* the filters are always open in the panel, so their heading is no button to open them */
+.catalog-filter-off-canvas .filter-content {
+    display: block !important;
+}
+
+.catalog-filter-off-canvas .block-title button {
+    pointer-events: none;
+}
+
+.catalog-filter-off-canvas .block-title button > span + span {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .catalog-filter-off-canvas[open] {
+        animation: catalog-filter-off-canvas-open 0.3s ease-out;
+    }
+}
+
+@keyframes catalog-filter-off-canvas-open {
+    from {
+        transform: var(--catalog-filter-off-canvas-from);
+    }
+}

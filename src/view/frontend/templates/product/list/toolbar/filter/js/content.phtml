@@ -1,0 +1,68 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Infrangible\CatalogFilterOffCanvas\Block\Product\ProductList\Toolbar\Filter;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Filter $block */
+/** @var HyvaCsp $hyvaCsp */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $icons */
+$icons = $viewModels->require(HeroiconsOutline::class);
+$directionClass = 'catalog-filter-off-canvas-' . $block->getDirection();
+?>
+<?php /* a modal dialog keeps the focus inside, closes with Escape and lies above the header without z-index */ ?>
+<dialog id="catalog-filter-off-canvas"
+        class="catalog-filter-off-canvas <?= $escaper->escapeHtmlAttr($directionClass) ?>"
+        aria-label="<?= $escaper->escapeHtmlAttr(__('Filters')) ?>">
+    <form method="dialog" class="catalog-filter-off-canvas-close">
+        <button type="submit" aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">
+            <?= /* @noEscape */ $icons->xHtml('', 24, 24, ['aria-hidden' => 'true']) ?>
+        </button>
+    </form>
+</dialog>
+<script>
+    (() => {
+        const dialog = document.getElementById('catalog-filter-off-canvas');
+        const triggerButton = document.getElementById('filtersTriggerButton');
+
+        const moveSidebar = () => {
+            const sidebar = document.getElementById('catalog-category-view-sidebar-main');
+
+            if (sidebar && !dialog.contains(sidebar)) {
+                dialog.append(sidebar);
+            }
+
+            return sidebar !== null;
+        };
+
+        <?php /* the page layout may render the sidebar after the product list */ ?>
+        if (!moveSidebar()) {
+            document.addEventListener('DOMContentLoaded', () => {
+                triggerButton.hidden = !moveSidebar();
+            }, {once: true});
+        }
+
+        triggerButton.addEventListener('click', () => dialog.showModal());
+
+        <?php /* only the backdrop is the dialog itself as target, its content fills the dialog */ ?>
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
+    })();
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
